@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANGAN Admin</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+<style>
+  body{background:#f4efe4}
+  .admin-wrap{max-width:1200px;margin:0 auto;padding:2rem}
+  .card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem;margin-bottom:1rem}
+  .hidden{display:none}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:.5rem;border-bottom:1px solid #eee;text-align:left}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+  .stat{background:#263D32;color:#fff;padding:1rem;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div id="loginView">
+    <h1>Admin Login</h1>
+    <form id="loginForm">
+      <input class="input" name="email" placeholder="Email" required><br><br>
+      <input class="input" type="password" name="password" placeholder="Password" required><br><br>
+      <button class="btn btn--primary" type="submit">Login</button>
+      <p id="loginErr" style="color:#b00020"></p>
+    </form>
+  </div>
+
+  <div id="dashboardView" class="hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1>Dashboard</h1>
+      <button class="btn btn--ghost" id="logoutBtn">Logout</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <h2>Reservations</h2>
+      <input class="input" id="resSearch" placeholder="Search customer">
+      <select id="resStatus"><option value="">All</option><option>pending</option><option>confirmed</option><option>cancelled</option><option>rejected</option></select>
+      <table><thead><tr><th>Name</th><th>Phone</th><th>Guests</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead><tbody id="resBody"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Menu Items</h2>
+      <form id="menuItemForm">
+        <input class="input" name="category_id" placeholder="Category ID" required>
+        <input class="input" name="name" placeholder="Name" required>
+        <input class="input" name="price" placeholder="Price" required>
+        <input class="input" name="image_url" placeholder="Image URL">
+        <textarea class="input" name="description" placeholder="Description"></textarea>
+        <button class="btn btn--primary" type="submit">Add Item</button>
+      </form>
+      <table><thead><tr><th>Name</th><th>Price</th><th>Actions</th></tr></thead><tbody id="menuBody"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Contact Messages</h2>
+      <table><thead><tr><th>Name</th><th>Email</th><th>Message</th></tr></thead><tbody id="contactBody"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<script>
+const API='http://localhost:5000/api';
+let token=localStorage.getItem('adminToken');
+const loginView=document.getElementById('loginView');
+const dashView=document.getElementById('dashboardView');
+
+function authHeaders(){return {Authorization:'Bearer '+token,'Content-Type':'application/json'};}
+
+function showDash(){loginView.classList.add('hidden');dashView.classList.remove('hidden');loadAll();}
+
+if(token) showDash();
+
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const res=await fetch(API+'/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:f.get('email'),password:f.get('password')})});
+  const data=await res.json();
+  if(!res.ok){document.getElementById('loginErr').textContent=data.error||'Login failed';return;}
+  token=data.token;localStorage.setItem('adminToken',token);showDash();
+});
+
+document.getElementById('logoutBtn').addEventListener('click',()=>{localStorage.removeItem('adminToken');location.reload();});
+
+async function loadStats(){
+  const r=await fetch(API+'/admin/stats',{headers:authHeaders()});
+  const d=await r.json();
+  document.getElementById('stats').innerHTML=`
+    <div class="stat">Total<br>${d.total}</div>
+    <div class="stat">Pending<br>${d.pending}</div>
+    <div class="stat">Confirmed<br>${d.confirmed}</div>
+    <div class="stat">Menu Items<br>${d.menuItems}</div>`;
+}
+
+async function loadReservations(){
+  const r=await fetch(API+'/admin/reservations',{headers:authHeaders()});
+  const rows=await r.json();
+  const q=document.getElementById('resSearch').value.toLowerCase();
+  const st=document.getElementById('resStatus').value;
+  const body=document.getElementById('resBody');
+  body.innerHTML='';
+  rows.filter(x=>(!q||x.name.toLowerCase().includes(q)) && (!st||x.status===st)).forEach(x=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${x.name}</td><td>${x.phone}</td><td>${x.guests}</td><td>${x.date}</td><td>${x.time}</td><td>${x.status}</td>
+      <td>
+        <button onclick="upd(${x.id},'confirmed')">Confirm</button>
+        <button onclick="upd(${x.id},'rejected')">Reject</button>
+        <button onclick="upd(${x.id},'cancelled')">Cancel</button>
+        <a href="https://wa.me/${x.phone.replace(/\D/g,'')}" target="_blank">WhatsApp</a>
+      </td>`;
+    body.appendChild(tr);
+  });
+}
+
+async function upd(id,status){
+  await fetch(API+'/admin/reservations/'+id,{method:'PATCH',headers:authHeaders(),body:JSON.stringify({status})});
+  loadReservations();loadStats();
+}
+
+async function loadMenu(){
+  const r=await fetch(API+'/menu');
+  const rows=await r.json();
+  const body=document.getElementById('menuBody');
+  body.innerHTML='';
+  rows.forEach(x=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${x.name}</td><td>${x.price}</td><td><button onclick="delMenu(${x.id})">Delete</button></td>`;
+    body.appendChild(tr);
+  });
+}
+
+async function delMenu(id){
+  await fetch(API+'/admin/menu/'+id,{method:'DELETE',headers:authHeaders()});
+  loadMenu();loadStats();
+}
+
+document.getElementById('menuItemForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  await fetch(API+'/admin/menu',{method:'POST',headers:authHeaders(),body:JSON.stringify({
+    category_id:parseInt(f.get('category_id')),name:f.get('name'),description:f.get('description'),
+    price:parseFloat(f.get('price')),image_url:f.get('image_url')
+  })});
+  e.target.reset();loadMenu();loadStats();
+});
+
+async function loadContacts(){
+  const r=await fetch(API+'/admin/contacts',{headers:authHeaders()});
+  const rows=await r.json();
+  const body=document.getElementById('contactBody');
+  body.innerHTML='';
+  rows.forEach(x=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${x.name}</td><td>${x.email}</td><td>${x.message}</td>`;
+    body.appendChild(tr);
+  });
+}
+
+function loadAll(){loadStats();loadReservations();loadMenu();loadContacts();}
+document.getElementById('resSearch').addEventListener('input',loadReservations);
+document.getElementById('resStatus').addEventListener('change',loadReservations);
+</script>
+</body>
+</html>
+

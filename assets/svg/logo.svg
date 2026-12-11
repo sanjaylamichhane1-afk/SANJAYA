@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="SANGAN Café logo">
+  <title>SANGAN Café</title>
+  <defs>
+    <style>
+      .g { stroke: #263D32; }
+      .c { stroke: #A66F45; }
+    </style>
+  </defs>
+  <!-- Cup -->
+  <path d="M30 46 Q30 40 36 40 H84 Q90 40 90 46 L86 86 Q86 92 80 92 H40 Q34 92 34 86 Z"
+        fill="none" class="g" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Handle -->
+  <path d="M90 52 Q104 52 104 66 Q104 80 90 80" fill="none" class="g" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Saucer -->
+  <ellipse cx="60" cy="96" rx="34" ry="6" fill="none" class="g" stroke-width="2"/>
+  <!-- Coffee surface -->
+  <ellipse cx="60" cy="46" rx="24" ry="5" fill="#A66F45" opacity="0.35"/>
+  <!-- Botanical sprig -->
+  <path d="M60 22 Q52 14 44 18 Q50 26 60 28" fill="none" class="c" stroke-width="2" stroke-linecap="round"/>
+  <path d="M60 22 Q68 14 76 18 Q70 26 60 28" fill="none" class="c" stroke-width="2" stroke-linecap="round"/>
+  <line x1="60" y1="28" x2="60" y2="40" class="c" stroke-width="2" stroke-linecap="round"/>
+  <!-- Wordmark (optional, small) -->
+</svg>

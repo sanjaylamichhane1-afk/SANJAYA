@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — SANGAN Café</title>
+<meta name="theme-color" content="#263D32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+</head>
+<body>
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__brand"><img src="assets/images/logo.png" alt="SANGAN Café" class="navbar__logo"><span class="brand-name">SANGAN</span></a>
+    <nav><ul class="navbar__links" id="navLinks">
+      <li><a class="navbar__link" href="index.html">Home</a></li>
+      <li><a class="navbar__link" href="about.html">About Us</a></li>
+      <li><a class="navbar__link" href="menu.html">Our Menu</a></li>
+      <li><a class="navbar__link" href="gallery.html">Gallery</a></li>
+      <li><a class="navbar__link" href="contact.html">Contact</a></li>
+      <li><a class="btn btn--primary" href="#reserve">Reserve a Table</a></li>
+    </ul></nav>
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</header>
+
+<section class="section" id="contact-info">
+  <div class="container reservation__inner">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1>Get in Touch.</h1>
+      <p class="lead">We'd love to hear from you.</p>
+      <p>123 Green Street, Kathmandu, Nepal</p>
+      <p>+977 98XXXXXXXX</p>
+      <p>hello@sangancafe.com</p>
+      <h4 style="margin-top:var(--space-6)">Opening Hours</h4>
+      <p>Mon–Fri: 7:00 AM – 9:00 PM</p>
+      <p>Sat–Sun: 8:00 AM – 10:00 PM</p>
+      <div style="margin-top:var(--space-6); height:240px; background:var(--color-bg-alt); border-radius:var(--radius-lg); display:flex; align-items:center; justify-content:center; color:var(--color-text-muted);">Map placeholder</div>
+    </div>
+    <form class="reservation__form" id="contactForm">
+      <div class="form-row"><label>Name<input class="input" type="text" name="name" required></label><label>Email<input class="input" type="email" name="email" required></label></div>
+      <label>Message<textarea class="input" name="message" rows="5" required></textarea></label>
+      <p class="form-error" id="contactError" role="alert"></p>
+      <button class="btn btn--primary" type="submit">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<section class="section reservation" id="reserve">
+  <div class="container">
+    <div class="reservation__inner">
+      <div>
+        <p class="eyebrow">Reservations</p>
+        <h2>Your Table Is Waiting.</h2>
+        <p class="lead">Make time for good coffee and good company. Reserve your table with us.</p>
+        <p class="caption">Your booking is a request and will be confirmed by our team.</p>
+      </div>
+      <form class="reservation__form" id="reservationForm" novalidate>
+        <div class="form-row">
+          <label>Name<input class="input" type="text" name="name" required></label>
+          <label>Phone<input class="input" type="tel" name="phone" required></label>
+        </div>
+        <div class="form-row">
+          <label>Guests<input class="input" type="number" name="guests" min="1" max="20" required></label>
+          <label>Date<input class="input" type="date" name="date" required></label>
+        </div>
+        <div class="form-row">
+          <label>Time<input class="input" type="time" name="time" required></label>
+          <label>Special requests<textarea class="input" name="requests" rows="3"></textarea></label>
+        </div>
+        <p class="form-error" id="formError" role="alert"></p>
+        <button class="btn btn--primary" type="submit">Request Reservation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><img src="assets/images/logo.png" alt="SANGAN Café" class="footer__logo"><p class="footer__tag">A Little Escape, A Lot of Comfort.</p></div>
+      <div><h4>Contact</h4><p>123 Green Street, Kathmandu, Nepal</p><p>+977 98XXXXXXXX</p><p>hello@sangancafe.com</p></div>
+      <div><h4>Opening Hours</h4><p>Mon–Fri: 7:00 AM – 9:00 PM</p><p>Sat–Sun: 8:00 AM – 10:00 PM</p></div>
+      <div><h4>Follow Us</h4><div class="footer__social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TikTok</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2026 SANGAN Café. All rights reserved.</p></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/977XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+

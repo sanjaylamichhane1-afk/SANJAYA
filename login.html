@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E9E1D1">
+    <title>Log In | SANGAN Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <script src="assets/js/auth.js" defer></script>
+</head>
+<body>
+<main class="auth-layout">
+    <section class="auth-visual" aria-label="SANGAN Café atmosphere">
+        <a href="index.html" class="visual-logo">SANGAN<span> Café</span></a>
+        <img class="visual-image" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1400&q=85" alt="Warm, welcoming café interior with a coffee counter">
+        <div class="visual-overlay"></div>
+        <div class="visual-caption">
+            <span class="eyebrow">A PLACE TO PAUSE</span>
+            <h1>A Little Escape,<br>A Lot of Comfort.</h1>
+            <p>Good coffee. Beautiful moments. A space that feels like yours.</p>
+        </div>
+        <span class="visual-footer">SANGAN CAFÉ · EST. 2027</span>
+    </section>
+    <section class="auth-content">
+        <header class="auth-header">
+            <a href="index.html" class="brand-logo">SANGAN<span> Café</span></a>
+            <a href="index.html" class="back-link"><span aria-hidden="true">←</span> Back to home</a>
+        </header>
+        <div class="form-wrapper">
+            <section id="loginView">
+                <div class="form-intro">
+                    <span class="eyebrow">WELCOME BACK</span>
+                    <h2>It's good to<br>see you again.</h2>
+                    <p>Sign in to continue your SANGAN experience.</p>
+                </div>
+                <form id="loginForm" novalidate>
+                    <div class="form-field">
+                        <label for="loginEmail">Email address</label>
+                        <input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="loginEmailError">
+                        <small class="field-error" id="loginEmailError" aria-live="polite"></small>
+                    </div>
+                    <div class="form-field">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required aria-describedby="loginPasswordError">
+                            <button type="button" class="password-toggle" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false">Show</button>
+                        </div>
+                        <small class="field-error" id="loginPasswordError" aria-live="polite"></small>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <button type="button" class="text-link" id="showForgot">Forgot your password?</button>
+                    </div>
+                    <button type="submit" class="primary-button"><span class="button-text">Log in</span></button>
+                    <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+                </form>
+                <div class="form-divider"><span>OR</span></div>
+                <p class="form-switch">New here? <a href="signup.html">Create an account</a></p>
+            </section>
+            <section id="forgotView" hidden>
+                <div class="form-intro">
+                    <span class="eyebrow">ACCOUNT RECOVERY</span>
+                    <h2>A fresh start<br>begins here.</h2>
+                    <p>Enter your email address to request a password reset.</p>
+                </div>
+                <form id="forgotForm" novalidate>
+                    <div class="form-field">
+                        <label for="forgotEmail">Email address</label>
+                        <input type="email" id="forgotEmail" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="forgotEmailError">
+                        <small class="field-error" id="forgotEmailError" aria-live="polite"></small>
+                    </div>
+                    <button type="submit" class="primary-button"><span class="button-text">Send reset link</span></button>
+                    <p class="form-status" id="forgotStatus" role="status" aria-live="polite"></p>
+                </form>
+                <button type="button" class="text-link back-to-login" id="backToLogin">← Back to login</button>
+            </section>
+        </div>
+        <footer class="auth-bottom">
+            <p>© 2027 SANGAN Café. All rights reserved.</p>
+            <p>Made with care, served with warmth.</p>
+        </footer>
+    </section>
+</main>
+</body>
+</html>

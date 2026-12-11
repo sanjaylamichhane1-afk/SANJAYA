@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E9E1D1">
+    <title>Create Account | SANGAN Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <script src="assets/js/auth.js" defer></script>
+</head>
+<body>
+<main class="auth-layout">
+    <section class="auth-visual" aria-label="SANGAN Café atmosphere">
+        <a href="index.html" class="visual-logo">SANGAN<span> Café</span></a>
+        <img class="visual-image" src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1400&q=85" alt="Warm, welcoming café interior with a coffee counter">
+        <div class="visual-overlay"></div>
+        <div class="visual-caption">
+            <span class="eyebrow">A PLACE TO PAUSE</span>
+            <h1>A Little Escape,<br>A Lot of Comfort.</h1>
+            <p>Good coffee. Beautiful moments. A space that feels like yours.</p>
+        </div>
+        <span class="visual-footer">SANGAN CAFÉ · EST. 2027</span>
+    </section>
+    <section class="auth-content">
+        <header class="auth-header">
+            <a href="index.html" class="brand-logo">SANGAN<span> Café</span></a>
+            <a href="index.html" class="back-link"><span aria-hidden="true">←</span> Back to home</a>
+        </header>
+        <div class="form-wrapper signup-wrapper">
+            <div class="form-intro">
+                <span class="eyebrow">JOIN OUR LITTLE WORLD</span>
+                <h2>Make yourself<br>at home.</h2>
+                <p>Create your SANGAN Café account to get started.</p>
+            </div>
+            <form id="signupForm" novalidate>
+                <div class="form-field">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Your full name" autocomplete="name" required minlength="2" aria-describedby="fullNameError">
+                    <small class="field-error" id="fullNameError" aria-live="polite"></small>
+                </div>
+                <div class="form-field">
+                    <label for="signupEmail">Email address</label>
+                    <input type="email" id="signupEmail" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="signupEmailError">
+                    <small class="field-error" id="signupEmailError" aria-live="polite"></small>
+                </div>
+                <div class="form-field">
+                    <label for="phone">Phone number <span class="optional">(Optional)</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="+977 98XXXXXXXX" autocomplete="tel" aria-describedby="phoneError">
+                    <small class="field-error" id="phoneError" aria-live="polite"></small>
+                </div>
+                <div class="form-field">
+                    <label for="signupPassword">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="signupPassword" name="password" placeholder="Create a password" autocomplete="new-password" required minlength="8" aria-describedby="signupPasswordError passwordStrengthText">
+                        <button type="button" class="password-toggle" data-toggle-password="signupPassword" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                    <div class="strength-track" aria-hidden="true"><span id="strengthBar"></span></div>
+                    <small id="passwordStrengthText" class="strength-text">Password strength: Not entered</small>
+                    <small class="field-error" id="signupPasswordError" aria-live="polite"></small>
+                </div>
+                <div class="form-field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Enter your password again" autocomplete="new-password" required aria-describedby="confirmPasswordError">
+                        <button type="button" class="password-toggle" data-toggle-password="confirmPassword" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                    <small class="field-error" id="confirmPasswordError" aria-live="polite"></small>
+                </div>
+                <div class="terms-field">
+                    <label class="checkbox-label terms-label">
+                        <input type="checkbox" id="acceptTerms" name="terms" required aria-describedby="termsError">
+                        <span>I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+                    </label>
+                    <small class="field-error" id="termsError" aria-live="polite"></small>
+                </div>
+                <button type="submit" class="primary-button"><span class="button-text">Create account</span></button>
+                <p class="form-status" id="signupStatus" role="status" aria-live="polite"></p>
+            </form>
+            <div class="form-divider"><span>OR</span></div>
+            <p class="form-switch">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+        <footer class="auth-bottom">
+            <p>© 2027 SANGAN Café. All rights reserved.</p>
+            <p>Made with care, served with warmth.</p>
+        </footer>
+    </section>
+</main>
+</body>
+</html>

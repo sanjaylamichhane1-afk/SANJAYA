@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu — SANGAN Café</title>
+<meta name="theme-color" content="#263D32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/hero.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+</head>
+<body>
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__brand"><img src="assets/images/logo.png" alt="SANGAN Café" class="navbar__logo"><span class="brand-name">SANGAN</span></a>
+    <nav><ul class="navbar__links" id="navLinks">
+      <li><a class="navbar__link" href="index.html">Home</a></li>
+      <li><a class="navbar__link" href="about.html">About Us</a></li>
+      <li><a class="navbar__link" href="menu.html">Our Menu</a></li>
+      <li><a class="navbar__link" href="gallery.html">Gallery</a></li>
+      <li><a class="navbar__link" href="contact.html">Contact</a></li>
+      <li><a class="btn btn--primary" href="contact.html#reserve">Reserve a Table</a></li>
+    </ul></nav>
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow" style="text-align:center">Our Menu</p>
+    <h1 style="text-align:center; margin-bottom: var(--space-8);">A Taste Worth Remembering.</h1>
+    <div style="display:flex; gap:var(--space-4); flex-wrap:wrap; justify-content:center; margin-bottom:var(--space-8);">
+      <input class="input" id="menuSearch" placeholder="Search menu..." style="max-width:320px;">
+      <div id="menuFilters" style="display:flex; gap:var(--space-2); flex-wrap:wrap;">
+        <button class="btn btn--ghost menu-filter" data-cat="all">All</button>
+        <button class="btn btn--ghost menu-filter" data-cat="coffee">Coffee</button>
+        <button class="btn btn--ghost menu-filter" data-cat="cold">Cold Drinks</button>
+        <button class="btn btn--ghost menu-filter" data-cat="breakfast">Breakfast</button>
+        <button class="btn btn--ghost menu-filter" data-cat="main">Main Course</button>
+        <button class="btn btn--ghost menu-filter" data-cat="desserts">Desserts</button>
+      </div>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <!-- Coffee -->
+      <article class="menu-card" data-cat="coffee" data-name="espresso"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1510707577840-23713b99e082?auto=format&fit=crop&w=600&q=80" alt="Espresso"></div><div class="menu-card__body"><h3 class="menu-card__name">Espresso</h3><p class="menu-card__desc">Rich, concentrated single shot.</p><span class="menu-card__price">$3.00</span></div></article>
+      <article class="menu-card" data-cat="coffee" data-name="americano"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1551030173-122aabc9b4d3?auto=format&fit=crop&w=600&q=80" alt="Americano"></div><div class="menu-card__body"><h3 class="menu-card__name">Americano</h3><p class="menu-card__desc">Espresso with hot water.</p><span class="menu-card__price">$3.50</span></div></article>
+      <article class="menu-card" data-cat="coffee" data-name="cappuccino"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1572442388796-3182299920e4?auto=format&fit=crop&w=600&q=80" alt="Cappuccino"></div><div class="menu-card__body"><h3 class="menu-card__name">Cappuccino</h3><p class="menu-card__desc">Espresso, steamed milk, foam.</p><span class="menu-card__price">$4.50</span></div></article>
+      <article class="menu-card" data-cat="coffee" data-name="latte"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Latte"></div><div class="menu-card__body"><h3 class="menu-card__name">Latte</h3><p class="menu-card__desc">Smooth espresso with milk.</p><span class="menu-card__price">$4.75</span></div></article>
+      <article class="menu-card" data-cat="coffee" data-name="flat white"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Flat White"></div><div class="menu-card__body"><h3 class="menu-card__name">Flat White</h3><p class="menu-card__desc">Velvety microfoam latte.</p><span class="menu-card__price">$4.75</span></div></article>
+      <article class="menu-card" data-cat="coffee" data-name="mocha"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=600&q=80" alt="Mocha"></div><div class="menu-card__body"><h3 class="menu-card__name">Mocha</h3><p class="menu-card__desc">Espresso, chocolate, milk.</p><span class="menu-card__price">$5.00</span></div></article>
+      <!-- Cold -->
+      <article class="menu-card" data-cat="cold" data-name="iced americano"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" alt="Iced Americano"></div><div class="menu-card__body"><h3 class="menu-card__name">Iced Americano</h3><p class="menu-card__desc">Chilled espresso over ice.</p><span class="menu-card__price">$4.00</span></div></article>
+      <article class="menu-card" data-cat="cold" data-name="iced latte"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Iced Latte"></div><div class="menu-card__body"><h3 class="menu-card__name">Iced Latte</h3><p class="menu-card__desc">Milk, espresso, ice.</p><span class="menu-card__price">$4.75</span></div></article>
+      <article class="menu-card" data-cat="cold" data-name="iced caramel latte"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Iced Caramel Latte"></div><div class="menu-card__body"><h3 class="menu-card__name">Iced Caramel Latte</h3><p class="menu-card__desc">Chilled espresso, milk, caramel.</p><span class="menu-card__price">$5.25</span></div></article>
+      <article class="menu-card" data-cat="cold" data-name="matcha latte"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" alt="Matcha Latte"></div><div class="menu-card__body"><h3 class="menu-card__name">Matcha Latte</h3><p class="menu-card__desc">Ceremonial matcha with milk.</p><span class="menu-card__price">$5.00</span></div></article>
+      <!-- Breakfast -->
+      <article class="menu-card" data-cat="breakfast" data-name="avocado toast"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?auto=format&fit=crop&w=600&q=80" alt="Avocado Toast"></div><div class="menu-card__body"><h3 class="menu-card__name">Avocado Toast</h3><p class="menu-card__desc">Sourdough, avocado, chili, greens.</p><span class="menu-card__price">$9.50</span></div></article>
+      <article class="menu-card" data-cat="breakfast" data-name="pancakes"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=600&q=80" alt="Pancakes"></div><div class="menu-card__body"><h3 class="menu-card__name">Pancakes</h3><p class="menu-card__desc">Fluffy stack with maple syrup.</p><span class="menu-card__price">$9.00</span></div></article>
+      <article class="menu-card" data-cat="breakfast" data-name="eggs benedict"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=600&q=80" alt="Eggs Benedict"></div><div class="menu-card__body"><h3 class="menu-card__name">Eggs Benedict</h3><p class="menu-card__desc">Poached eggs, hollandaise, muffin.</p><span class="menu-card__price">$11.00</span></div></article>
+      <article class="menu-card" data-cat="breakfast" data-name="granola bowl"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=600&q=80" alt="Granola Bowl"></div><div class="menu-card__body"><h3 class="menu-card__name">Granola Bowl</h3><p class="menu-card__desc">Yogurt, granola, fresh fruit.</p><span class="menu-card__price">$8.50</span></div></article>
+      <!-- Main -->
+      <article class="menu-card" data-cat="main" data-name="creamy mushroom pasta"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80" alt="Creamy Mushroom Pasta"></div><div class="menu-card__body"><h3 class="menu-card__name">Creamy Mushroom Pasta</h3><p class="menu-card__desc">Tagliatelle in mushroom cream.</p><span class="menu-card__price">$14.00</span></div></article>
+      <article class="menu-card" data-cat="main" data-name="chicken sandwich"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1528735685058-82c1d6c71f7f?auto=format&fit=crop&w=600&q=80" alt="Chicken Sandwich"></div><div class="menu-card__body"><h3 class="menu-card__name">Chicken Sandwich</h3><p class="menu-card__desc">Grilled chicken, greens, aioli.</p><span class="menu-card__price">$10.50</span></div></article>
+      <article class="menu-card" data-cat="main" data-name="margherita pizza"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" alt="Margherita Pizza"></div><div class="menu-card__body"><h3 class="menu-card__name">Margherita Pizza</h3><p class="menu-card__desc">Tomato, mozzarella, basil.</p><span class="menu-card__price">$12.00</span></div></article>
+      <article class="menu-card" data-cat="main" data-name="chicken caesar salad"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=600&q=80" alt="Chicken Caesar Salad"></div><div class="menu-card__body"><h3 class="menu-card__name">Chicken Caesar Salad</h3><p class="menu-card__desc">Romaine, parmesan, croutons.</p><span class="menu-card__price">$11.50</span></div></article>
+      <!-- Desserts -->
+      <article class="menu-card" data-cat="desserts" data-name="tiramisu"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" alt="Tiramisu"></div><div class="menu-card__body"><h3 class="menu-card__name">Tiramisu</h3><p class="menu-card__desc">Espresso, mascarpone, cocoa.</p><span class="menu-card__price">$7.50</span></div></article>
+      <article class="menu-card" data-cat="desserts" data-name="cheesecake"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=600&q=80" alt="Cheesecake"></div><div class="menu-card__body"><h3 class="menu-card__name">Cheesecake</h3><p class="menu-card__desc">Creamy baked cheesecake.</p><span class="menu-card__price">$7.00</span></div></article>
+      <article class="menu-card" data-cat="desserts" data-name="chocolate brownie"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Chocolate Brownie"></div><div class="menu-card__body"><h3 class="menu-card__name">Chocolate Brownie</h3><p class="menu-card__desc">Fudgy chocolate brownie.</p><span class="menu-card__price">$5.50</span></div></article>
+      <article class="menu-card" data-cat="desserts" data-name="almond croissant"><div class="menu-card__media"><img loading="lazy" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Almond Croissant"></div><div class="menu-card__body"><h3 class="menu-card__name">Almond Croissant</h3><p class="menu-card__desc">Buttery pastry, almond filling.</p><span class="menu-card__price">$4.75</span></div></article>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="contact">
+  <div class="container">
+    <div class="footer__grid">
+      <div><img src="assets/images/logo.png" alt="SANGAN Café" class="footer__logo"><p class="footer__tag">A Little Escape, A Lot of Comfort.</p></div>
+      <div><h4>Contact</h4><p>123 Green Street, Kathmandu, Nepal</p><p>+977 98XXXXXXXX</p><p>hello@sangancafe.com</p></div>
+      <div><h4>Opening Hours</h4><p>Mon–Fri: 7:00 AM – 9:00 PM</p><p>Sat–Sun: 8:00 AM – 10:00 PM</p></div>
+      <div><h4>Follow Us</h4><div class="footer__social"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">TikTok</a></div></div>
+    </div>
+    <div class="footer__bottom"><p>&copy; 2026 SANGAN Café. All rights reserved.</p></div>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/977XXXXXXXXXX" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+<script src="assets/js/main.js"></script>
+<script>
+const search=document.getElementById('menuSearch');
+const cards=document.querySelectorAll('#menuGrid .menu-card');
+const filters=document.querySelectorAll('.menu-filter');
+let activeCat='all';
+function applyFilter(){
+  const q=(search.value||'').toLowerCase();
+  cards.forEach(c=>{
+    const catOk=activeCat==='all'||c.dataset.cat===activeCat;
+    const nameOk=!q||c.dataset.name.includes(q);
+    c.style.display=(catOk&&nameOk)?'':'none';
+  });
+}
+filters.forEach(b=>b.addEventListener('click',()=>{activeCat=b.dataset.cat; applyFilter();}));
+if(search) search.addEventListener('input',applyFilter);
+</script>
+</body>
+</html>
+
